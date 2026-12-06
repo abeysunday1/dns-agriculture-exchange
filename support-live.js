@@ -1,7 +1,7 @@
 /* DNS Agriculture private customer-care chat. Uses only the public publishable key. */
 (() => {
-  const SUPABASE_URL = 'https://zwvtxybqvxtnjrhfcptt.supabase.co';
-  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-UriFEnpHEPASlRYfIrZgA_6GD6diPF';
+  const SUPABASE_URL = window.DNS_SUPABASE_CONFIG?.url || 'https://zwvtxybqvxtnjrhfcptt.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = window.DNS_SUPABASE_CONFIG?.key || 'sb_publishable_-UriFEnpHEPASlRYfIrZgA_6GD6diPF';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     db: { schema: 'dns_support' },
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
